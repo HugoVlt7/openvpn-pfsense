@@ -1,0 +1,82 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="tp-vpn" name="TP VPN OpenVPN">
+    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="TP VPN SSL client-to-site - pfSense / OpenVPN" style="text;html=1;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="10" width="560" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="zoneWan" value="&lt;b&gt;Réseau de la salle (« Internet » / domicile)&lt;/b&gt;&lt;br&gt;192.168.20.0/24 - vmbr0" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#82b366;strokeWidth=2;dashed=1;verticalAlign=top;align=center;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="20" y="60" width="560" height="440" as="geometry" />
+        </mxCell>
+
+        <mxCell id="zoneLan" value="&lt;b&gt;LAN entreprise&lt;/b&gt;&lt;br&gt;192.168.1.0/24 - vmbr40" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#82b366;strokeWidth=2;dashed=1;verticalAlign=top;align=center;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="770" y="60" width="370" height="440" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cloud" value="Internet" style="shape=mxgraph.cisco.storage.cloud;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="125" width="110" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="routerLycee" value="pfSense du lycée (box)&lt;br&gt;192.168.20.254" style="shape=mxgraph.cisco.routers.router;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="292" y="140" width="78" height="53" as="geometry" />
+        </mxCell>
+
+        <mxCell id="swWan" value="vmbr0" style="shape=mxgraph.cisco.switches.workgroup_switch;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="290" y="300" width="82" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="laptop" value="&lt;b&gt;WIN11 - client nomade&lt;/b&gt;&lt;br&gt;192.168.20.97&lt;br&gt;Tunnel : 10.10.10.2" style="shape=mxgraph.cisco.computers_and_peripherals.laptop;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=top;verticalAlign=bottom;align=center;outlineConnect=0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="295" width="90" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="fw" value="&lt;b&gt;pfSense-VPN&lt;/b&gt;&lt;br&gt;WAN 192.168.20.32&lt;br&gt;LAN 192.168.1.1&lt;br&gt;Tunnel 10.10.10.1&lt;br&gt;OpenVPN UDP 1194" style="shape=mxgraph.cisco.security.firewall;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=top;verticalAlign=bottom;align=center;outlineConnect=0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="644" y="285" width="64" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="swLan" value="vmbr40" style="shape=mxgraph.cisco.switches.workgroup_switch;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="820" y="300" width="82" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="server" value="&lt;b&gt;debianNAS&lt;/b&gt;&lt;br&gt;Debian 13&lt;br&gt;192.168.1.10" style="shape=mxgraph.cisco.servers.fileserver;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="285" width="43" height="62" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e1" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#333333;" edge="1" parent="1" source="cloud" target="routerLycee">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#333333;" edge="1" parent="1" source="routerLycee" target="swWan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#333333;" edge="1" parent="1" source="laptop" target="swWan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="vtnet0 (WAN)" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="swWan" target="fw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="vtnet1 (LAN)" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#333333;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="fw" target="swLan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#333333;" edge="1" parent="1" source="swLan" target="server">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tunnel" value="&lt;b&gt;Tunnel OpenVPN chiffré (SSL/TLS)&lt;/b&gt; - UDP 1194 - réseau 10.10.10.0/24" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;startArrow=classic;strokeWidth=4;strokeColor=#F08705;fontSize=12;fontColor=#F08705;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="laptop" target="fw">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="105" y="450" />
+              <mxPoint x="676" y="450" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="lanAccess" value="Accès autorisé depuis le VPN : ping + SSH (22)" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontStyle=2;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="830" y="420" width="290" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
